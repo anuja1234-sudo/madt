@@ -1,0 +1,163 @@
+Q 1)Image display
+
+Xml:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/img"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:src="@drawable/logo1" />
+
+    <Button
+        android:id="@+id/change"
+        android:text="Change Image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+Java:
+package com.example.imgch;
+
+
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    boolean flag = true;
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+
+        ImageView img = findViewById(R.id.img);
+        Button btn = findViewById(R.id.change);
+
+        btn.setOnClickListener(v -> {
+            if(flag){
+                img.setImageResource(R.drawable.rohit);
+            } else {
+                img.setImageResource(R.drawable.logo1);
+            }
+            flag = !flag;
+        });
+    }
+}
+
+
+
+
+
+
+
+Q 2) Find Factorial and Find Sum of Digits
+Xml:
+ <?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:id="@+id/num"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Number"
+        android:inputType="number"/>
+
+    <TextView
+        android:id="@+id/result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:layout_marginTop="10dp"/>
+
+</LinearLayout>
+Java:
+package com.example.find;
+
+
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.widget.EditText;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText num;
+    TextView result;
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+
+        num = findViewById(R.id.num);
+        result = findViewById(R.id.result);
+    }
+
+    // CREATE MENU
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add("Factorial");
+        menu.add("Sum");
+        return true;
+    }
+
+    // MENU CLICK
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+
+        String s = num.getText().toString();
+        if (s.isEmpty()) {
+            result.setText("Enter number");
+            return true;
+        }
+
+        int n = Integer.parseInt(s);
+
+        if (item.getTitle().equals("Factorial")) {
+            int f = 1;
+            for (int i = 1; i <= n; i++) f *= i;
+            result.setText("Factorial = " + f);
+        }
+
+        if (item.getTitle().equals("Sum")) {
+            int sum = 0;
+            while (n > 0) {
+                sum += n % 10;
+                n /= 10;
+            }
+            result.setText("Sum = " + sum);
+        }
+
+        return true;
+    }
+}
+Menu.xml:
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/factorial"
+        android:title="Find Factorial"
+        android:showAsAction="never"/>
+
+    <item
+        android:id="@+id/sum"
+        android:title="Sum of Digits"
+        android:showAsAction="never"/>
+
+</menu>

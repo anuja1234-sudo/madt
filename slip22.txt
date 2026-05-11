@@ -1,0 +1,164 @@
+Q 1)change the image
+Xml:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/img"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:src="@drawable/logo1" />
+
+    <Button
+        android:id="@+id/change"
+        android:text="Change Image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+Java:
+package com.example.imgch;
+
+
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    boolean flag = true;
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+
+        ImageView img = findViewById(R.id.img);
+        Button btn = findViewById(R.id.change);
+
+        btn.setOnClickListener(v -> {
+            if(flag){
+                img.setImageResource(R.drawable.rohit);
+            } else {
+                img.setImageResource(R.drawable.logo1);
+            }
+            flag = !flag;
+        });
+    }
+}
+
+
+
+
+
+
+
+Q 2)Radio btn
+Xml:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Input -->
+    <EditText
+        android:id="@+id/num"
+        android:hint="Enter Number"
+        android:inputType="number"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <!-- Radio Buttons -->
+    <RadioGroup
+        android:id="@+id/group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <RadioButton
+            android:id="@+id/oddEven"
+            android:text="Odd or Even"/>
+
+        <RadioButton
+            android:id="@+id/posNeg"
+            android:text="Positive or Negative"/>
+
+        <RadioButton
+            android:id="@+id/square"
+            android:text="Square"/>
+    </RadioGroup>
+
+    <!-- Button -->
+    <Button
+        android:id="@+id/check"
+        android:text="Click"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <!-- Result -->
+    <TextView
+        android:id="@+id/result"
+        android:text="Ans :"
+        android:textSize="18sp"
+        android:layout_marginTop="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+Java:
+package com.example.radioapp;
+
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+
+        EditText num = findViewById(R.id.num);
+        RadioGroup group = findViewById(R.id.group);
+        TextView result = findViewById(R.id.result);
+
+        findViewById(R.id.check).setOnClickListener(v -> {
+
+            String s = num.getText().toString();
+            if (s.isEmpty()) {
+                result.setText("Enter number");
+                return;
+            }
+
+            int n = Integer.parseInt(s);
+            int id = group.getCheckedRadioButtonId();
+
+            if (id == R.id.oddEven) {
+                if (n % 2 == 0)
+                    result.setText("Ans : No is Even");
+                else
+                    result.setText("Ans : No is Odd");
+            }
+
+            else if (id == R.id.posNeg) {
+                if (n >= 0)
+                    result.setText("Ans : Positive");
+                else
+                    result.setText("Ans : Negative");
+            }
+
+            else if (id == R.id.square) {
+                result.setText("Ans : Square = " + (n * n));
+            }
+        });
+    }
+}
+

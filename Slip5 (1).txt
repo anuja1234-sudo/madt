@@ -1,0 +1,223 @@
+Q.1  alert box
+
+
+Xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <Button
+        android:id="@+id/showDialog"
+        android:text="Show Alert Dialog"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+Java
+package com.example.alertdialogdemo;
+
+import android.os.Bundle;
+import android.content.DialogInterface;
+import android.widget.Button;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    Button showDialog;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        showDialog = findViewById(R.id.showDialog);
+
+        showDialog.setOnClickListener(v -> {
+            AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+
+            builder.setTitle("Exit App");
+            builder.setMessage("Are you sure you want to exit?");
+
+            // Yes Button
+            builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    finish(); // closes app
+                }
+            });
+
+            // No Button
+            builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialog.dismiss();
+                }
+            });
+
+            // Create and show dialog
+            AlertDialog alert = builder.create();
+            alert.show();
+        });
+    }
+}
+
+
+
+Q.2 i/p his or her name
+
+
+Xml.
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Name Input -->
+    <EditText
+        android:id="@+id/name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Name" />
+
+    <!-- Result Text -->
+    <TextView
+        android:id="@+id/result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:layout_marginTop="10dp" />
+
+    <!-- Style Options -->
+    <CheckBox
+        android:id="@+id/bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bold" />
+
+    <CheckBox
+        android:id="@+id/italic"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Italic" />
+
+    <CheckBox
+        android:id="@+id/underline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Underline" />
+
+    <!-- Color Selection -->
+    <RadioGroup
+        android:id="@+id/color"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/red"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Red" />
+
+        <RadioButton
+            android:id="@+id/blue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Blue" />
+    </RadioGroup>
+
+    <!-- Buttons -->
+    <Button
+        android:id="@+id/show"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Show" />
+
+    <Button
+        android:id="@+id/clear"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Clear" />
+
+    <Button
+        android:id="@+id/exit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Exit" />
+
+</LinearLayout>
+Java.
+package com.example.alphabet;
+
+import android.graphics.*;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    public void onCreate(Bundle b) {
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+
+        EditText name = findViewById(R.id.name);
+        TextView result = findViewById(R.id.result);
+
+        CheckBox bold = findViewById(R.id.bold);
+        CheckBox italic = findViewById(R.id.italic);
+        CheckBox underline = findViewById(R.id.underline);
+
+        RadioGroup color = findViewById(R.id.color);
+
+        findViewById(R.id.show).setOnClickListener(v -> {
+            result.setText("Hello " + name.getText());
+
+            int style = (bold.isChecked() && italic.isChecked()) ?
+                    Typeface.BOLD_ITALIC :
+                    bold.isChecked() ? Typeface.BOLD :
+                            italic.isChecked() ? Typeface.ITALIC : Typeface.NORMAL;
+
+            result.setTypeface(null, style);
+
+            if (underline.isChecked())
+                result.setPaintFlags(result.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
+
+            int id = color.getCheckedRadioButtonId();
+            if (id == R.id.red) result.setTextColor(Color.RED);
+            if (id == R.id.blue) result.setTextColor(Color.BLUE);
+        });
+
+        findViewById(R.id.clear).setOnClickListener(v -> {
+            name.setText("");
+            result.setText("");
+            color.clearCheck();
+            bold.setChecked(false);
+            italic.setChecked(false);
+            underline.setChecked(false);
+        });
+
+        findViewById(R.id.exit).setOnClickListener(v -> finish());
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

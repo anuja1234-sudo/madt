@@ -1,0 +1,196 @@
+Q.1 Amstrong no
+
+Xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/editNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter a number"
+        android:inputType="number" />
+
+    <Button
+        android:id="@+id/btnCheck"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Check Armstrong"
+        android:layout_marginTop="10dp"/>
+
+    <TextView
+        android:id="@+id/txtResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:layout_marginTop="10dp"/>
+</LinearLayout>
+
+Java
+package com.mehul.armstrong;
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+public class MainActivity extends AppCompatActivity {
+    EditText editNumber;
+    Button btnCheck;
+    TextView txtResult;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        editNumber = findViewById(R.id.editNumber);
+        btnCheck = findViewById(R.id.btnCheck);
+        txtResult = findViewById(R.id.txtResult);
+        btnCheck.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                int number = Integer.parseInt(editNumber.getText().toString());
+                int original = number;
+                int result = 0;
+                int digits = String.valueOf(number).length();
+                while (number != 0) {
+                    int digit = number % 10;
+                    result += Math.pow(digit, digits);
+                    number /= 10;
+                }
+                if (result == original) {
+                    txtResult.setText(original + " is an Armstrong number");
+                } else {
+                    txtResult.setText(original + " is NOT an Armstrong number");
+                }
+            }
+        });
+    }
+}
+
+
+
+Q.2  GUI
+
+
+
+Xml:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Input -->
+    <EditText
+        android:id="@+id/item"
+        android:hint="Enter Item"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <!-- Buttons -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/add"
+            android:text="Add to Spinner"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/remove"
+            android:text="Remove"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <!-- Label -->
+    <TextView
+        android:text="See Response Below"
+        android:layout_marginTop="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <!-- Spinner -->
+    <Spinner
+        android:id="@+id/spinner"
+        android:layout_marginTop="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+Java:
+package com.example.spinnerapp;
+
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+import java.util.ArrayList;
+
+public class MainActivity extends AppCompatActivity {
+
+    ArrayList<String> list;
+    ArrayAdapter<String> adapter;
+
+    public void onCreate(Bundle b) {
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+
+        EditText item = findViewById(R.id.item);
+        Spinner spinner = findViewById(R.id.spinner);
+        Button add = findViewById(R.id.add);
+        Button remove = findViewById(R.id.remove);
+
+        list = new ArrayList<>();
+        adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, list);
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item);
+
+        spinner.setAdapter(adapter);
+
+        // Add item
+        add.setOnClickListener(v -> {
+            String val = item.getText().toString();
+            if (!val.isEmpty()) {
+                list.add(val);
+                adapter.notifyDataSetChanged();
+                item.setText("");
+            }
+        });
+
+        // Remove selected item
+        remove.setOnClickListener(v -> {
+            if (!list.isEmpty()) {
+                int pos = spinner.getSelectedItemPosition();
+                list.remove(pos);
+                adapter.notifyDataSetChanged();
+            }
+        });
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

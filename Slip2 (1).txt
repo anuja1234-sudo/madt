@@ -1,0 +1,227 @@
+Q.1 Perfect No
+
+XML
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/editNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter a number"
+        android:inputType="number" />
+
+    <Button
+        android:id="@+id/btnCheck"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Check Perfect Number"
+        android:layout_marginTop="15dp" />
+
+</LinearLayout>
+Java
+package com.example.perfect_number;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText editNumber;
+    Button btnCheck;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        editNumber = findViewById(R.id.editNumber);
+        btnCheck = findViewById(R.id.btnCheck);
+
+        btnCheck.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                String input = editNumber.getText().toString();
+
+                if (input.isEmpty()) {
+                    Toast.makeText(MainActivity.this,
+                            "Please enter a number", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                int num = Integer.parseInt(input);
+                int sum = 0;
+
+                for (int i = 1; i <= num / 2; i++) {
+                    if (num % i == 0) {
+                        sum += i;
+                    }
+                }
+
+                if (sum == num && num != 0) {
+                    Toast.makeText(MainActivity.this,
+                            num + " is a Perfect Number", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(MainActivity.this,
+                            num + " is NOT a Perfect Number", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+    }
+}
+
+Q.2  Arithmatic Op
+
+Xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Display -->
+    <EditText
+        android:id="@+id/display"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:hint="0"
+        android:textSize="24sp"
+        android:gravity="end"
+        android:enabled="false"
+        android:background="@android:color/white"
+        android:padding="10dp"/>
+
+    <!-- Buttons Grid -->
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="4"
+        android:layout_marginTop="20dp">
+
+        <!-- Row 1 -->
+        <Button android:text="1" android:onClick="onNumberClick"/>
+        <Button android:text="2" android:onClick="onNumberClick"/>
+        <Button android:text="3" android:onClick="onNumberClick"/>
+        <Button android:text="+" android:onClick="onOperatorClick"/>
+
+        <!-- Row 2 -->
+        <Button android:text="4" android:onClick="onNumberClick"/>
+        <Button android:text="5" android:onClick="onNumberClick"/>
+        <Button android:text="6" android:onClick="onNumberClick"/>
+        <Button android:text="-" android:onClick="onOperatorClick"/>
+
+        <!-- Row 3 -->
+        <Button android:text="7" android:onClick="onNumberClick"/>
+        <Button android:text="8" android:onClick="onNumberClick"/>
+        <Button android:text="9" android:onClick="onNumberClick"/>
+        <Button android:text="*" android:onClick="onOperatorClick"/>
+
+        <!-- Row 4 -->
+        <Button android:text="." android:onClick="onNumberClick"/>
+        <Button android:text="0" android:onClick="onNumberClick"/>
+        <Button android:text="C" android:onClick="onClearClick"/>
+        <Button android:text="/" android:onClick="onOperatorClick"/>
+
+    </GridLayout>
+
+    <!-- Equal Button -->
+    <Button
+        android:text="="
+        android:onClick="onEqualClick"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"/>
+
+</LinearLayout>
+Java
+package com.example.simpcalc;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText display;
+
+    String current = "";
+    String operator = "";
+    double firstNumber = 0;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        display = findViewById(R.id.display);
+    }
+
+    // Number button click
+    public void onNumberClick(View view) {
+        Button btn = (Button) view;
+        current += btn.getText().toString();
+        display.setText(current);
+    }
+
+    // Operator click (+ - * /)
+    public void onOperatorClick(View view) {
+        Button btn = (Button) view;
+
+        if (!current.isEmpty()) {
+            firstNumber = Double.parseDouble(current);
+            operator = btn.getText().toString();
+            current = "";
+        }
+    }
+
+    // Equal button
+    public void onEqualClick(View view) {
+        if (current.isEmpty()) return;
+
+        double secondNumber = Double.parseDouble(current);
+        double result = 0;
+
+        switch (operator) {
+            case "+":
+                result = firstNumber + secondNumber;
+                break;
+            case "-":
+                result = firstNumber - secondNumber;
+                break;
+            case "*":
+                result = firstNumber * secondNumber;
+                break;
+            case "/":
+                if (secondNumber != 0)
+                    result = firstNumber / secondNumber;
+                else {
+                    display.setText("Error");
+                    return;
+                }
+                break;
+        }
+
+        display.setText(String.valueOf(result));
+        current = String.valueOf(result);
+    }
+
+    // Clear button
+    public void onClearClick(View view) {
+        current = "";
+        operator = "";
+        firstNumber = 0;
+        display.setText("");
+    }
+}
